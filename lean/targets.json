@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-055924-E196-SubsetSumFreeSequenceEventuallyHasGapsBelowIndices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "288ee484ce35e3928c9fd2feb23385920b722a1ce76ee62caca8f3c7292e3b25",
+      "source": {
+        "revision": "387f8ef717a18903f96d1fd514b8009c9f3df2f6",
+        "path": "README.md",
+        "sha256": "809cc021c1bdc8ea55ab6249e0d7842dc917b32fadc21419513a63380034805f",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Er98, printed p. 170, the question referring to Graham’s result as nearly best possible. The distinct-summand condition is defined in Er77c, p. 52, Section 4. The eventual reading is explicit in Formal Conjectures, part (i).",
+        "prior_credit": "Paul Erdős posed the gap question and credited R. L. Graham and Giuseppe Melfi with related constructions. Thomas F. Bloom indexed it as Erdős Problem 876. The Formal Conjectures authors stated the eventual-bound version. Mira Leung supplied a Palomar-registered disproof of that version."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an infinite subset-sum-free set $A=\\{a_1<a_2<\\cdots\\}$ of positive integers for which $a_{n+1}-a_n<n$ holds for every sufficiently large $n$? More precisely, does some such $A$ admit a positive integer $N$ such that the following holds?\n$$\n\\forall n\\ge N,\\qquad a_{n+1}-a_n<n\n$$",
+          "title": "Can the consecutive gaps in an infinite subset-sum-free sequence stay below their indices? (Erdős Problem 876)",
+          "value": "Resolving this strict bound determines whether one infinite subset-sum-free sequence can keep each sufficiently late gap smaller than its index."
+        },
+        "zh": {
+          "statement": "是否存在一个由正整数组成的无限无子集和集合 $A=\\{a_1<a_2<\\cdots\\}$，使得对所有充分大的 $n$ 都有 $a_{n+1}-a_n<n$？具体而言，是否存在这样的 $A$ 和一个正整数 $N$，使下式成立？\n$$\n\\forall n\\ge N,\\qquad a_{n+1}-a_n<n\n$$",
+          "title": "无子集和序列的相邻间距能否最终小于下标（埃尔德什问题 876）",
+          "value": "解答这个严格界可以确定是否存在同一个无限无子集和序列，使充分靠后的每一个相邻间距都小于其下标。"
+        }
+      }
+    }
+  }
 }
