@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空集和有限集因 A.Infinite 被排除。零元素由成员正性排除，首项可取一。",
+      "clause": "infinite-set",
+      "conclusion": "该条把是否存在无限严格递增序列翻译为是否存在相应的自然数集合，保留单一见证要求。",
+      "definitions": "无限自然数子集按自然次序唯一递增枚举，正文从 a₁ 编号，Lean 用零起点的 Nat.nth 取项。",
+      "dependencies": "Nat.nth 使用无限自然数子集的成员谓词，Set.Infinite 提供数学上的全下标枚举。",
+      "hypotheses": "A.Infinite 确保每个有限下标都有对应成员，成员的 0 < a 将数学域限制在正整数。",
+      "nonvacuity": "所有二的非负整数次幂组成无限正整数集。每项超过前面各项之和，满足前置条件。",
+      "quantifiers": "一个存在量词选择同一个无限集 A。后续正性、子集和限制和最终间距界均作用于这个见证。",
+      "scope_and_credit": "Er77c 印刷第 52 页第 4 节首句给出无限整数序列并明写首项至少为一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集之和为零，单项严格小于 a，所以表示必须至少两项。Finset 不会把同一个 b 计算两次。",
+      "clause": "subset-sum-free",
+      "conclusion": "Lean 的否定存在条件恰好排除正文所述的每一种互异较小项加法表示。",
+      "definitions": "Finset 保证互异，A ∩ Set.Iio a 保证成员属于 A 且均严格小于 a。按升序排列即正文中的 b₁ 到 bᵣ。",
+      "dependencies": "固定 Formal Conjectures 和 Palomar 均以成员不在 subsetSums 中表达。展开其有限集定义得到冻结谓词。",
+      "hypotheses": "成员为正。任一表示 a 的互异其他成员中，若有成员大于 a，则正整数总和超过 a。",
+      "nonvacuity": "例如集合含一、二和三时，Finset {1, 2} 是对成员三的禁用见证，显示限制有实际约束。",
+      "quantifiers": "对 A 中每一项 a，全称排除任何由互异较小成员组成且总和为 a 的有限子集。",
+      "scope_and_credit": "Er77c 第 52 页和 Er75b 第 302 页记录 Erdős 的互异和条件。单有等式 a=b+b 且 b 属于 A 不构成违反该条件的见证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时两个索引都是零，此处定义值为零。可将最终条件的阈值提高到一或以上。",
+      "clause": "gap-index",
+      "conclusion": "自然数减法计算真实的正相邻差，并与同一个以较早一项为基准的指标 n 比较。",
+      "definitions": "Nat.nth 对 A 的成员谓词从零起算，所以位置 n 指 a_{n+1}，位置 n−1 指 a_n。",
+      "dependencies": "冻结稿与 Palomar 的 gap 使用相同 Nat.nth 表达式。Nat.nth 与自然数减法来自 Lean 和 Mathlib。",
+      "hypotheses": "A.Infinite 保证两个枚举位置均有成员。递增枚举使左侧被减数严格大于右侧。",
+      "nonvacuity": "n=1 时函数给出 a₂−a₁，严格递增的整数使其至少为一，检验了公式中的位移。",
+      "quantifiers": "对任意满足 n ≥ 1 的相关指标，间距函数从同一个无限集 A 读出两个相邻成员。",
+      "scope_and_credit": "Er98 第 170 页的差按 a_{n+1}−a_n 书写。Formal Conjectures 第 58–62 行明确说明零起索引的转换。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可将阈值提高到至少二，零下标的定义值和首个正下标的失败不影响最终条件。等号 a_{n+1}−a_n=n 在该指标已违反严格界。",
+      "clause": "eventual-strict-bound",
+      "conclusion": "比较符严格为小于。否定式要求对每个合格 A，在任意阈值之后都能找到间距至少为 n 的指标。",
+      "definitions": "在自然数的 atTop 上，最终成立等价于从某个有限阈值起全称成立，阈值可以取正整数。",
+      "dependencies": "Palomar 固定 Solution.lean 第 33–35 行证明完整否定式，使用相同的自然数 atTop 与严格小于条件。https://github.com/miraleung/formal-conjectures-proofs/blob/7cf6c8a74b007417e4252bd9a7b4db1e8b0da5ee/erdos-876-parts-i/Solution.lean#L33-L35",
+      "hypotheses": "阈值之后的任一 n 都沿用同一个无限无子集和集合，且间距与正文中该 n 的编号一致。",
+      "nonvacuity": "任何自然数阈值之后仍有无限多个指标，存在阈值的量词无法凭空满足严格不等式。",
+      "quantifiers": "存在 A 后，atTop 的 eventual 表示存在一个阈值 N，且每个 n ≥ N 都满足严格界。",
+      "scope_and_credit": "Er98 第 170 页提供严格界，Formal Conjectures 第一部分明确最终量词，Mira Leung 的后续否证覆盖这一整条存在命题。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/876.lean#L81-L97\nhttps://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000003&version=1",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ed0f834d6d783aeef29fdc08459cccd8a23ca780410761415854675b21a18feb",
+  "repository": "lean4human/L4H-20261216-055924-E196-SubsetSumFreeSequenceEventuallyHasGapsBelowIndices",
+  "reviewer_operation": "site-review-aqooik7XoLOBggt0f4nhcyFQe2vG9kLkr-o3c4e0kVM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "管理回读与审核坐标均为 revision 3。冻结稿的中文题名、题面、假设、来源说明及对应英文四字段，与管理回读逐字相符。KaTeX 0.19.1 严格解析中英文各 6 处题面公式和各 7 处假设公式，两种语言逐字段公式渲染相同。初始发布请求、当前 Lean 文件和管理回读的 Lean 字节一致，SHA-256 与当前 targetDigest 相符。\n\n引文第 1 条是原题归属。Er98 印刷第 170 页的原文可检索到 “decide if a_{n+1} − a_n < n is possible, i.e., if Graham’s result is nearly best possible”，此处转写数学下标。第 169 页先问如何使间距小，并报告 Graham 的较弱间距界及 Melfi 的结果。管理记录中的 Paul Erdős 与 sourceYear 1998 分别对应作者和所引版本。https://books.google.com/books?vid=ISBN9783110809794&jscmd=SearchWithinVolume2&q=%22decide+if%22+%22is+possible%22\n\n引文第 2 条是定义背景。固定 Er77c 的 PDF 第 10 页即印刷第 52 页。第 4 节首句写 1 ≤ a₁ < ⋯，并要求 “no a_i is the distinct sum of other a’s”。正性使能组成某项的其他项都严格较小。PDF 字节摘要符合固定来源记录。https://users.renyi.hu/~p_erdos/1977-27.pdf#page=10\n\n引文第 3 条是更早的定义背景。Er75b 的 PDF 第 9 页即印刷第 302 页。第 II 节以 “Before ending this chapter I state a few related problems and results.” 开头的段落记录互异和条件，并讨论倒数和。https://www.numdam.org/item/AST_1975__24-25__295_0.pdf#page=9\n\n引文第 4 条是 Bloom 的问题索引。主陈述第二问逐字含 “Is it possible that” 及严格界 a_{n+1}−a_n<n。主陈述前一问是一般的间距大小，附注另讨论倒数和。https://www.erdosproblems.com/876\n\n引文第 5 条是量词和形式化陈述的出处。固定 Formal Conjectures 版本 9bc65daced6ad17f08f3fada894af359ce75c38b 的第 81–97 行明确选第二问并写明 “for all large n, because it fails for n=1”。该处的声明陈述否定式，证明处是 sorry，文献注释给出 Palomar 实际解答。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/876.lean#L81-L97\n\n引文第 6 条是完整后续解答，管理回读已保存 role=prior-solution。Mira Leung 的 PALOMAR-2026-12-08-000003 版 1 固定提交为 7cf6c8a74b007417e4252bd9a7b4db1e8b0da5ee。Challenge.lean 第 59–67 行包含题意和否定式，Solution.lean 第 33–35 行的 Erdos876.erdos_876.parts.i 调用 Erdos876PartsI/Proof.lean 第 4566 行开始的实际证明。展开 subsetSums 的 Finset 定义并对齐相同的 gap 后，声明正是冻结目标的否定。https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000003&version=1\nhttps://github.com/miraleung/formal-conjectures-proofs/blob/7cf6c8a74b007417e4252bd9a7b4db1e8b0da5ee/erdos-876-parts-i/Challenge.lean#L59-L67\nhttps://github.com/miraleung/formal-conjectures-proofs/blob/7cf6c8a74b007417e4252bd9a7b4db1e8b0da5ee/erdos-876-parts-i/Solution.lean#L33-L35\nhttps://github.com/miraleung/formal-conjectures-proofs/blob/7cf6c8a74b007417e4252bd9a7b4db1e8b0da5ee/erdos-876-parts-i/Erdos876PartsI/Proof.lean#L4566\n\nPalomar 注册记录对应运行 47154673652、尝试 1。已核对归档 mechanical-report.json 的 SHA-256、固定提交、Challenge 和 Solution 的摘要以及 Comparator 定理名，报告给出 complete、pass。https://data.palomar-registry.org/evidence/PALOMAR-2026-12-08-000003-v1/ff44d7472334bcec4ed34b55549930470137eba3fd33bba7f6f9b40b8d94b59a/mechanical-report.json\n\n领域标签数论和加法组合学与正整数的互异子集和和相邻间距相符。集合标签为埃尔德什问题，来源类型为论文。原版提出问题，管理记录的 form 和 targetRegistration.kind 均为 open-question。\n\n可沿原题号准备 wishpool_disproof。题仓固定目标的准入和证明接入以 Lean4Human 对应提交的正式 CI 和回执为准。本次审核凭冻结稿、固定源代码和 Palomar 归档证据作出。",
+  "source_digest": "135298d97a14edae12629d62009e805fb01d088748969f35796cf343cd91cca5",
+  "target_id": "proposition"
+}
