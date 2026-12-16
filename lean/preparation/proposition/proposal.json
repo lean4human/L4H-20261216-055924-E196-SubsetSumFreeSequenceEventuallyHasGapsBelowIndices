@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$A=\\{a_1<a_2<\\cdots\\}$",
+      "id": "infinite-set",
+      "lean_fragment": "∃ A : Set ℕ, A.Infinite ∧ erdos876IsSubsetSumFree A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a=b_1+\\cdots+b_r$",
+      "id": "subset-sum-free",
+      "lean_fragment": "∀ a ∈ A, 0 < a ∧ ¬ ∃ B : Finset ℕ,\n    (↑B : Set ℕ) ⊆ A ∩ Set.Iio a ∧ a = ∑ b ∈ B, b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_{n+1}-a_n",
+      "id": "gap-index",
+      "lean_fragment": "Nat.nth (· ∈ A) n - Nat.nth (· ∈ A) (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\forall n\\ge N,\\qquad a_{n+1}-a_n<n",
+      "id": "eventual-strict-bound",
+      "lean_fragment": "∀ᶠ n : ℕ in atTop, erdos876Gap A n < n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8c384834b8ea8bf52f3435d49d68b11dd8d05b52",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the increasing enumeration of a positive infinite set, the exclusion of distinct finite subset sums, and the eventual strict bound with the original one-based indices.",
+      "credit": "Paul Erdős posed the strict-gap question and cited related constructions by R. L. Graham and Giuseppe Melfi. Thomas F. Bloom indexed it as Problem 876. Formal Conjectures made the eventual quantifier explicit, and Mira Leung supplied the Palomar-registered disproof.",
+      "motivation": "The question asks whether forbidding every representation of a term by distinct earlier terms still allows a gap below its index at every sufficiently late position.",
+      "statement": "Does there exist an infinite subset-sum-free set $A=\\{a_1<a_2<\\cdots\\}$ of positive integers for which $a_{n+1}-a_n<n$ holds for every sufficiently large $n$? More precisely, does some such $A$ admit a positive integer $N$ such that the following holds?\n$$\n\\forall n\\ge N,\\qquad a_{n+1}-a_n<n\n$$",
+      "title": "Can the consecutive gaps in an infinite subset-sum-free sequence stay below their indices? (Erdős Problem 876)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题保留正整数无限集、对互异有限子集和的排除、从一开始计数的相邻差，以及充分大下标上的严格界。",
+      "credit": "保罗·埃尔德什提出严格间距问题，并记载格雷厄姆和梅尔菲的相关构造。托马斯·布卢姆将其编为第 876 题。Formal Conjectures 明确了最终量词。Mira Leung 给出了 Palomar 登记的否证。",
+      "motivation": "禁止每一项由互异的较小项相加得到之后，仍能否让同一无限序列的每个充分靠后的相邻间距都小于下标？",
+      "statement": "是否存在一个由正整数组成的无限无子集和集合 $A=\\{a_1<a_2<\\cdots\\}$，使得对所有充分大的 $n$ 都有 $a_{n+1}-a_n<n$？具体而言，是否存在这样的 $A$ 和一个正整数 $N$，使下式成立？\n$$\n\\forall n\\ge N,\\qquad a_{n+1}-a_n<n\n$$",
+      "title": "无子集和序列的相邻间距能否最终小于下标（埃尔德什问题 876）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-055924-E196-SubsetSumFreeSequenceEventuallyHasGapsBelowIndices",
+  "review_scope": {
+    "boundary_cases": "空 Finset 的和为零。单项见证严格小于 a。n=0 的减法下标在最终条件中被排除，n=1 的严格界因间距至少一而失败。",
+    "correspondence": {
+      "conclusion": "冻结目标询问是否存在这样的 A，使每个充分大的 n 都满足相邻差严格小于 n。Palomar 的结论是否定这一存在命题。",
+      "correspondence": "Nat.nth 从零起算，所以 n ≥ 1 时第 n 和第 n−1 个 Lean 位置分别给出 a_{n+1} 和 a_n。atTop 的自然数阈值可以提高到至少 1。",
+      "definitions": "正整数无限集按严格递增顺序枚举。对每个成员 a，Finset 见证只能由集合中严格小于 a 的互异成员组成，其总和等于 a。",
+      "hypotheses": "目标在同一个 A 上同时要求无限性、所有成员为正以及每个成员均无互异较小成员的求和表示。空和为零，单项和严格小于 a。",
+      "reviewer": "site-review-aqooik7XoLOBggt0f4nhcyFQe2vG9kLkr-o3c4e0kVM",
+      "scope": "覆盖 Erdős 问题 876 的严格间距子问。历史来源保留 open-question，完整的后续否证在 Palomar 版 1 引文保存 prior-solution。",
+      "source_statement": "Er98 印刷第 170 页的原问是 “decide if a_{n+1} − a_n < n is possible, i.e., if Graham’s result is nearly best possible”。固定稿沿 Formal Conjectures part (i) 采用充分大下标的解释。https://books.google.com/books?vid=ISBN9783110809794&jscmd=SearchWithinVolume2&q=%22decide+if%22+%22is+possible%22\nhttps://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/876.lean#L81-L97"
+    },
+    "dependencies": "冻结目标使用 Mathlib 的 Finset、Nat.nth、Set.Iio 和 Filter.atTop。Palomar 的固定声明与本题目标经展开定义直接对应。https://github.com/miraleung/formal-conjectures-proofs/blob/7cf6c8a74b007417e4252bd9a7b4db1e8b0da5ee/erdos-876-parts-i/Erdos876PartsI/Defs.lean#L30-L45",
+    "domains": "集合的底层类型是 ℕ，成员正性由 erdos876IsSubsetSumFree 施加。正文的序列是这些成员按自然数次序的唯一递增枚举。",
+    "nonvacuity": "二的幂构成无限无子集和集，因为每个二的幂大于所有更小的二的幂之和。最终量词检验同一集合整个无界尾段。",
+    "preparer": "site-publication-8c384834b8ea8bf52f3435d49d68b11dd8d05b52",
+    "reviewer": "site-review-aqooik7XoLOBggt0f4nhcyFQe2vG9kLkr-o3c4e0kVM",
+    "source_sha256": "135298d97a14edae12629d62009e805fb01d088748969f35796cf343cd91cca5",
+    "target_digest": "288ee484ce35e3928c9fd2feb23385920b722a1ce76ee62caca8f3c7292e3b25"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Er98, printed p. 170, the question referring to Graham’s result as nearly best possible. The distinct-summand condition is defined in Er77c, p. 52, Section 4. The eventual reading is explicit in Formal Conjectures, part (i).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the gap question and credited R. L. Graham and Giuseppe Melfi with related constructions. Thomas F. Bloom indexed it as Erdős Problem 876. The Formal Conjectures authors stated the eventual-bound version. Mira Leung supplied a Palomar-registered disproof of that version.",
+    "revision": "8c384834b8ea8bf52f3435d49d68b11dd8d05b52",
+    "sha256": "135298d97a14edae12629d62009e805fb01d088748969f35796cf343cd91cca5"
+  },
+  "source_digest": "135298d97a14edae12629d62009e805fb01d088748969f35796cf343cd91cca5",
+  "sources": {
+    "README.md": {
+      "sha256": "135298d97a14edae12629d62009e805fb01d088748969f35796cf343cd91cca5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped BigOperators\n\ndef erdos876IsSubsetSumFree (A : Set ℕ) : Prop :=\n  ∀ a ∈ A, 0 < a ∧ ¬ ∃ B : Finset ℕ,\n    (↑B : Set ℕ) ⊆ A ∩ Set.Iio a ∧ a = ∑ b ∈ B, b\n\nnoncomputable def erdos876Gap (A : Set ℕ) (n : ℕ) : ℕ :=\n  Nat.nth (· ∈ A) n - Nat.nth (· ∈ A) (n - 1)\n\nnoncomputable def wishpool_target_prop : Prop :=\n  ∃ A : Set ℕ, A.Infinite ∧ erdos876IsSubsetSumFree A ∧\n    ∀ᶠ n : ℕ in atTop, erdos876Gap A n < n\n",
+    "state": "preparing",
+    "target_digest": "288ee484ce35e3928c9fd2feb23385920b722a1ce76ee62caca8f3c7292e3b25"
+  },
+  "target_id": "proposition"
+}

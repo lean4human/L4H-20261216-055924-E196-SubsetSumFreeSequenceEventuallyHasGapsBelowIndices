@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "288ee484ce35e3928c9fd2feb23385920b722a1ce76ee62caca8f3c7292e3b25",
-      "source": {
-        "revision": "8c384834b8ea8bf52f3435d49d68b11dd8d05b52",
-        "path": "README.md",
-        "sha256": "135298d97a14edae12629d62009e805fb01d088748969f35796cf343cd91cca5",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Er98, printed p. 170, the question referring to Graham’s result as nearly best possible. The distinct-summand condition is defined in Er77c, p. 52, Section 4. The eventual reading is explicit in Formal Conjectures, part (i).",
-        "prior_credit": "Paul Erdős posed the gap question and credited R. L. Graham and Giuseppe Melfi with related constructions. Thomas F. Bloom indexed it as Erdős Problem 876. The Formal Conjectures authors stated the eventual-bound version. Mira Leung supplied a Palomar-registered disproof of that version."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an infinite subset-sum-free set $A=\\{a_1<a_2<\\cdots\\}$ of positive integers for which $a_{n+1}-a_n<n$ holds for every sufficiently large $n$? More precisely, does some such $A$ admit a positive integer $N$ such that the following holds?\n$$\n\\forall n\\ge N,\\qquad a_{n+1}-a_n<n\n$$",
@@ -35,7 +23,43 @@
           "title": "无子集和序列的相邻间距能否最终小于下标（埃尔德什问题 876）",
           "value": "解答这个严格界可以确定是否存在同一个无限无子集和序列，使充分靠后的每一个相邻间距都小于其下标。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空 Finset 的和为零。单项见证严格小于 a。n=0 的减法下标在最终条件中被排除，n=1 的严格界因间距至少一而失败。",
+        "correspondence": {
+          "conclusion": "冻结目标询问是否存在这样的 A，使每个充分大的 n 都满足相邻差严格小于 n。Palomar 的结论是否定这一存在命题。",
+          "correspondence": "Nat.nth 从零起算，所以 n ≥ 1 时第 n 和第 n−1 个 Lean 位置分别给出 a_{n+1} 和 a_n。atTop 的自然数阈值可以提高到至少 1。",
+          "definitions": "正整数无限集按严格递增顺序枚举。对每个成员 a，Finset 见证只能由集合中严格小于 a 的互异成员组成，其总和等于 a。",
+          "hypotheses": "目标在同一个 A 上同时要求无限性、所有成员为正以及每个成员均无互异较小成员的求和表示。空和为零，单项和严格小于 a。",
+          "reviewer": "site-review-aqooik7XoLOBggt0f4nhcyFQe2vG9kLkr-o3c4e0kVM",
+          "scope": "覆盖 Erdős 问题 876 的严格间距子问。历史来源保留 open-question，完整的后续否证在 Palomar 版 1 引文保存 prior-solution。",
+          "source_statement": "Er98 印刷第 170 页的原问是 “decide if a_{n+1} − a_n < n is possible, i.e., if Graham’s result is nearly best possible”。固定稿沿 Formal Conjectures part (i) 采用充分大下标的解释。https://books.google.com/books?vid=ISBN9783110809794&jscmd=SearchWithinVolume2&q=%22decide+if%22+%22is+possible%22\nhttps://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/876.lean#L81-L97"
+        },
+        "dependencies": "冻结目标使用 Mathlib 的 Finset、Nat.nth、Set.Iio 和 Filter.atTop。Palomar 的固定声明与本题目标经展开定义直接对应。https://github.com/miraleung/formal-conjectures-proofs/blob/7cf6c8a74b007417e4252bd9a7b4db1e8b0da5ee/erdos-876-parts-i/Erdos876PartsI/Defs.lean#L30-L45",
+        "domains": "集合的底层类型是 ℕ，成员正性由 erdos876IsSubsetSumFree 施加。正文的序列是这些成员按自然数次序的唯一递增枚举。",
+        "evidence": {
+          "audit_sha256": "cbcdb7982a43faae3384a447da4d4258b52a35c05533287b954da12a40b306cf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ed0f834d6d783aeef29fdc08459cccd8a23ca780410761415854675b21a18feb"
+        },
+        "nonvacuity": "二的幂构成无限无子集和集，因为每个二的幂大于所有更小的二的幂之和。最终量词检验同一集合整个无界尾段。",
+        "preparer": "site-publication-8c384834b8ea8bf52f3435d49d68b11dd8d05b52",
+        "reviewer": "site-review-aqooik7XoLOBggt0f4nhcyFQe2vG9kLkr-o3c4e0kVM",
+        "source_sha256": "135298d97a14edae12629d62009e805fb01d088748969f35796cf343cd91cca5",
+        "target_digest": "288ee484ce35e3928c9fd2feb23385920b722a1ce76ee62caca8f3c7292e3b25"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Er98, printed p. 170, the question referring to Graham’s result as nearly best possible. The distinct-summand condition is defined in Er77c, p. 52, Section 4. The eventual reading is explicit in Formal Conjectures, part (i).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the gap question and credited R. L. Graham and Giuseppe Melfi with related constructions. Thomas F. Bloom indexed it as Erdős Problem 876. The Formal Conjectures authors stated the eventual-bound version. Mira Leung supplied a Palomar-registered disproof of that version.",
+        "revision": "8c384834b8ea8bf52f3435d49d68b11dd8d05b52",
+        "sha256": "135298d97a14edae12629d62009e805fb01d088748969f35796cf343cd91cca5"
+      },
+      "state": "ready",
+      "target_digest": "288ee484ce35e3928c9fd2feb23385920b722a1ce76ee62caca8f3c7292e3b25"
     }
   }
 }
